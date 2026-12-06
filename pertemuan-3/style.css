@@ -30,3 +30,54 @@ footer { background: #222; color: white; text-align: center; padding: 20px; marg
   .foto { width: 80px; height: 80px; }
 }
 img { max-width: 100%; height: auto; }
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet: minimal 768px */
+@media (min-width: 768px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        justify-content: flex-start;
+        padding-left: 32px;
+    }
+}
+
+/* Desktop: minimal 1024px */
+@media (min-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    main {
+        padding: 0 40px;
+    }
+
+    header {
+        padding: 60px 20px;
+    }
+}
+
+/* Mobile kecil: maksimal 480px */
+@media (max-width: 480px) {
+    header {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    nav {
+        gap: 16px;
+        font-size: 0.9rem;
+    }
+
+    .foto {
+        width: 80px;
+        height: 80px;
+    }
+}
+
