@@ -1,17 +1,87 @@
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; padding: 24px; display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; color: #e8eefc; background: radial-gradient(circle at top, #18345d, #07111f 65%); }
-.app { width: min(100%, 560px); padding: 32px; border: 1px solid #263d5c; border-radius: 20px; background: #101d30; box-shadow: 0 24px 80px #0006; }
-.eyebrow { color: #65c8ff; letter-spacing: .15em; font-size: .7rem; font-weight: 800; }
-h1 { margin: 8px 0; font-size: clamp(2rem, 7vw, 3rem); } h1 span { color: #65c8ff; }
-.intro, .stats { color: #a8b7cc; }
-.form { display: flex; gap: 10px; margin: 24px 0 16px; }
-.form input { flex: 1; min-width: 0; padding: 13px; border: 1px solid #38516f; border-radius: 10px; color: white; background: #0a1626; }
-button { border: 0; border-radius: 10px; padding: 11px 15px; color: #061321; background: #65c8ff; font-weight: 700; cursor: pointer; }
-.stats { font-size: .85rem; }
-.list { padding: 0; list-style: none; }
-.list li { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #26364c; }
-.teks { flex: 1; overflow-wrap: anywhere; }
-.selesai .teks { text-decoration: line-through; color: #8291a6; }
-.list .hapus { background: #ff7385; }
-.kosong { padding: 24px; text-align: center; color: #9aabc1; border: 1px dashed #38516f; border-radius: 12px; }
-@media(max-width: 480px) { body { padding: 12px; } .app { padding: 22px; } .form { flex-direction: column; } }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #0066cc;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.form button {
+  padding: 10px 16px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.stats {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.kosong {
+  color: #999;
+  text-align: center;
+  padding: 20px;
+}
+
+.list {
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.list li .teks {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.list li.selesai .teks {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.list li .hapus {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
