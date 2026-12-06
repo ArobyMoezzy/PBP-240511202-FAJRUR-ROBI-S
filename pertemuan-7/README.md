@@ -1,34 +1,75 @@
 # LKP 4B — Integrasi API dengan MongoDB Atlas
 
-## Setup MongoDB Atlas
-1. Buat akun di MongoDB Atlas.
-2. Buat cluster Free Tier (M0).
-3. Buat Database User dan password.
-4. Atur Network Access sesuai IP pengembangan. Untuk tugas lokal, sebaiknya tambahkan IP sendiri; `0.0.0.0/0` hanya dipakai sementara bila benar-benar diperlukan.
-5. Ambil connection string aplikasi.
+## Identitas Mahasiswa
+- **Nama:** Fajrur Robi
+- **NIM:** 240511202
+- **Program Studi:** Teknik Informatika
+- **Universitas:** Universitas Muhammadiyah Cirebon
 
-## Konfigurasi lokal
-Salin `.env.example` menjadi `.env`, lalu isi `MONGODB_URI` dengan connection string Atlas milik sendiri. Jangan bagikan file `.env` dan jangan commit ke GitHub.
+## Deskripsi
+Project REST API menggunakan Express.js dan MongoDB Atlas dengan Mongoose untuk mengelola data item.
 
-## Instalasi dan menjalankan
-```bash
-npm install
-npm run dev
+## Teknologi
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- dotenv
+- Postman
+
+## Struktur Folder
+```text
+pertemuan-7/
+├── models/
+│   └── Item.js
+├── routes/
+│   └── items.js
+├── screenshot/
+├── server.js
+├── package.json
+├── package-lock.json
+├── .env
+└── README.md
 ```
 
-## Endpoint
+## Cara Menjalankan
+
+1. Install dependency:
+
+   `npm install`
+
+2. Buat file `.env` dan isi konfigurasi:
+   - PORT=3001
+   - MONGODB_URI=connection_string_mongodb_atlas
+
+3. Jalankan server:
+
+   `npm run dev`
+
+4. Buka API:
+
+   `http://localhost:3001`
+
+## API Endpoints
+
 | Method | Endpoint | Fungsi |
 |---|---|---|
-| GET | `/api/items` | Semua item |
-| GET | `/api/items/:id` | Detail item |
-| POST | `/api/items` | Tambah item |
-| PUT | `/api/items/:id` | Update item |
-| DELETE | `/api/items/:id` | Hapus item |
+| GET | /api/items | Menampilkan semua item |
+| GET | /api/items/:id | Menampilkan item berdasarkan ID |
+| POST | /api/items | Menambahkan item |
+| PUT | /api/items/:id | Mengubah item |
+| DELETE | /api/items/:id | Menghapus item |
 
-Contoh POST:
-```json
-{ "nama": "Laptop", "harga": 8000000, "kategori": "Elektronik" }
-```
+## Fitur
+- Integrasi MongoDB Atlas menggunakan Mongoose.
+- Schema dan model Item.
+- CRUD lengkap.
+- Validasi data.
+- Penanganan error menggunakan try-catch.
+- Timestamp otomatis.
 
-## Pengujian dan luaran
-Ulangi lima request CRUD melalui Postman. Pastikan data tetap ada setelah server dihentikan dan dijalankan kembali. Ambil 5 screenshot Postman dan screenshot MongoDB Atlas pada collection `items`.
+## Dokumentasi Screenshot
+Folder `screenshot/` berisi bukti pengujian API melalui Postman dan MongoDB Atlas.
+
+## Status
+Project LKP 4B — Integrasi API dengan MongoDB Atlas telah selesai dikerjakan dan diuji.

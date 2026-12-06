@@ -1,70 +1,86 @@
+
 const express = require("express");
-const mongoose = require("mongoose");
 const router = express.Router();
 const Item = require("../models/Item");
 
-// GET semua item
+// GET: Menampilkan semua item
 router.get("/", async (req, res) => {
-  try {
-    const items = await Item.find().sort({ createdAt: -1 });
-    res.json({ sukses: true, jumlah: items.length, data: items });
-  } catch (err) {
-    res.status(500).json({ sukses: false, pesan: err.message });
-  }
+    try {
+        const items = await Item.find();
+        res.json(items);
+    } catch (error) {
+        res.status(500).json({ pesan: error.message });
+    }
 });
 
-// GET item berdasarkan MongoDB ObjectId
+// GET: Menampilkan item berdasarkan ID
 router.get("/:id", async (req, res) => {
-  if (!mongoose.isValidObjectId(req.params.id)) {
-    return res.status(400).json({ sukses: false, pesan: "ID tidak valid" });
-  }
-  try {
-    const item = await Item.findById(req.params.id);
-    if (!item) return res.status(404).json({ sukses: false, pesan: "Tidak ditemukan" });
-    res.json({ sukses: true, data: item });
-  } catch (err) {
-    res.status(500).json({ sukses: false, pesan: err.message });
-  }
+    try {
+        const item = await Item.findById(req.params.id);
+
+        if (!item) {
+            return res.status(404).json({
+                pesan: "Item tidak ditemukan"
+            });
+        }
+
+        res.json(item);
+    } catch (error) {
+        res.status(400).json({ pesan: "ID tidak valid" });
+    }
 });
 
-// POST item baru
+// POST: Menambahkan item
 router.post("/", async (req, res) => {
-  try {
-    const item = await Item.create(req.body);
-    res.status(201).json({ sukses: true, data: item });
-  } catch (err) {
-    res.status(400).json({ sukses: false, pesan: err.message });
-  }
+    try {
+        const item = new Item(req.body);
+        const hasil = await item.save();
+
+        res.status(201).json(hasil);
+    } catch (error) {
+        res.status(400).json({ pesan: error.message });
+    }
 });
 
-// PUT memperbarui item
+// PUT: Mengubah item
 router.put("/:id", async (req, res) => {
-  if (!mongoose.isValidObjectId(req.params.id)) {
-    return res.status(400).json({ sukses: false, pesan: "ID tidak valid" });
-  }
-  try {
-    const item = await Item.findByIdAndUpdate(req.params.id, req.body, {
-      new: true, runValidators: true
-    });
-    if (!item) return res.status(404).json({ sukses: false, pesan: "Tidak ditemukan" });
-    res.json({ sukses: true, data: item });
-  } catch (err) {
-    res.status(400).json({ sukses: false, pesan: err.message });
-  }
+    try {
+        const item = await Item.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true, runValidators: true }
+        );
+
+        if (!item) {
+            return res.status(404).json({
+                pesan: "Item tidak ditemukan"
+            });
+        }
+
+        res.json(item);
+    } catch (error) {
+        res.status(400).json({ pesan: error.message });
+    }
 });
 
-// DELETE item
+// DELETE: Menghapus item
 router.delete("/:id", async (req, res) => {
-  if (!mongoose.isValidObjectId(req.params.id)) {
-    return res.status(400).json({ sukses: false, pesan: "ID tidak valid" });
-  }
-  try {
-    const item = await Item.findByIdAndDelete(req.params.id);
-    if (!item) return res.status(404).json({ sukses: false, pesan: "Tidak ditemukan" });
-    res.json({ sukses: true, pesan: "Berhasil dihapus" });
-  } catch (err) {
-    res.status(500).json({ sukses: false, pesan: err.message });
-  }
+    try {
+        const item = await Item.findByIdAndDelete(req.params.id);
+
+        if (!item) {
+            return res.status(404).json({
+                pesan: "Item tidak ditemukan"
+            });
+        }
+
+        res.json({
+            pesan: "Item berhasil dihapus",
+            data: item
+        });
+    } catch (error) {
+        res.status(400).json({ pesan: "ID tidak valid" });
+    }
 });
 
 module.exports = router;

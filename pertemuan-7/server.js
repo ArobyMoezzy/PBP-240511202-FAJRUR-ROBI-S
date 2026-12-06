@@ -1,26 +1,38 @@
-require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
-const itemsRouter = require("./routes/items");
+const dotenv = require("dotenv");
+const cors = require("cors");
+
+dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 3001;
+
+// Middleware
+app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => res.json({ pesan: "API MongoDB LKP 4B aktif" }));
-app.use("/api/items", itemsRouter);
+// Route utama
+app.get("/", (req, res) => {
+    res.json({
+        pesan: "API Pertemuan 7 berjalan!"
+    });
+});
 
-const PORT = process.env.PORT || 3000;
-if (!process.env.MONGODB_URI) {
-  console.error("MONGODB_URI belum diatur. Salin .env.example menjadi .env dan isi connection string.");
-  process.exit(1);
-}
+// Route CRUD Items
+const itemRoutes = require("./routes/items");
+app.use("/api/items", itemRoutes);
 
+// Koneksi MongoDB
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log("✅ MongoDB terhubung");
-    app.listen(PORT, () => console.log(`🚀 Server: http://localhost:${PORT}`));
-  })
-  .catch((err) => {
-    console.error("❌ Gagal koneksi MongoDB:", err.message);
-    process.exit(1);
-  });
+    .then(() => {
+        console.log("MongoDB berhasil terhubung!");
+
+        app.listen(PORT, () => {
+            console.log(`Server berjalan di http://localhost:${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Koneksi MongoDB gagal:", error.message);
+    });
